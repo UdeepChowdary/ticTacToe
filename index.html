@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cosmic Arcade Hangar - A vibrant 2D cartoon space portal containing Quantum Tic Tac Toe, Asteroid Defusal (Minesweeper), Pulsar Reflex (Speed Clicker), and Quantum Matcher (Memory Pairs).">
+    <title>Cosmic Arcade Hangar - 2D Space Terminal</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- App Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-singularity">
+    <!-- Live Rendered 2D Space Cartoon Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Global Header HUD -->
+    <header class="global-navbar">
+        <div class="logo-area">
+            <span class="logo-emoji">🪐</span>
+            <div class="logo-text">
+                <h1 class="logo-title">COSMIC ARCADE</h1>
+                <span class="logo-sector">SECTOR: ALPHA-9</span>
+            </div>
+        </div>
+        
+        <div class="global-utilities">
+            <!-- Theme Matrix Toggle -->
+            <div class="theme-selector-bubble">
+                <button id="theme-singularity-btn" class="theme-bubble-btn active" data-theme="singularity" title="Singularity Theme"></button>
+                <button id="theme-supernova-btn" class="theme-bubble-btn" data-theme="supernova" title="Supernova Theme"></button>
+                <button id="theme-andromeda-btn" class="theme-bubble-btn" data-theme="andromeda" title="Andromeda Theme"></button>
+            </div>
+            
+            <!-- Synth Sound FX Switch -->
+            <button id="btn-audio-toggle" class="nav-hud-btn active" aria-label="Toggle Cosmic Audio" title="Toggle Sound Synth">
+                <span id="audio-icon">🔊</span>
+            </button>
+            
+            <!-- Particle Background Switch -->
+            <button id="btn-particle-toggle" class="nav-hud-btn active" aria-label="Toggle Comic Stars" title="Toggle Floating Sparkles">
+                <span id="particle-icon">⭐</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="cosmic-container">
+        
+        <!-- HANGAR VIEW (HOME VIEW) -->
+        <section id="hangar-view" class="hangar-dashboard">
+            <div class="hangar-hero">
+                <h2 class="hangar-title">Select Your Mission, Pilot!</h2>
+                <p class="hangar-subtitle">Unlock achievements, purge data logs, and challenge unbeatable cosmic entities!</p>
+            </div>
+
+            <!-- Bento Card Grid -->
+            <div class="bento-grid">
+                <!-- Card 1: Quantum Tic Tac Toe -->
+                <a href="tictactoe.html" class="bento-card card-tictactoe">
+                    <div class="card-icon-wrapper">
+                        <span class="card-icon">🚀</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Quantum Tic-Tac-Toe</h3>
+                        <p class="card-desc">Dimensional board nodes. Play local Pass & Play, vs Unbeatable AI, or run simulation duels.</p>
+                        <div class="card-footer">
+                            <span class="card-stat">High Score: <span id="stat-ttt-wins">0</span> Wins</span>
+                            <span class="card-play-btn">LAUNCH ➔</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 2: Asteroid Defusal -->
+                <a href="minesweeper.html" class="bento-card card-minesweeper">
+                    <div class="card-icon-wrapper">
+                        <span class="card-icon">🛰️</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Asteroid Defusal</h3>
+                        <p class="card-desc">Defuse high-energy anomaly hazards on a 9x9 radar grid. Scan carefully to prevent space explosions.</p>
+                        <div class="card-footer">
+                            <span class="card-stat">Best Time: <span id="stat-mine-time">--</span>s</span>
+                            <span class="card-play-btn">LAUNCH ➔</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 3: Pulsar Reflex -->
+                <a href="clicker.html" class="bento-card card-clicker">
+                    <div class="card-icon-wrapper">
+                        <span class="card-icon">⚡</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Pulsar Reflex</h3>
+                        <p class="card-desc">A fast-paced reflex trainer. Click collapsing energy rings before they decay under accelerating warp speeds!</p>
+                        <div class="card-footer">
+                            <span class="card-stat">High Score: <span id="stat-clicker-score">0</span> pts</span>
+                            <span class="card-play-btn">LAUNCH ➔</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 4: Quantum Matcher -->
+                <a href="memory.html" class="bento-card card-memory">
+                    <div class="card-icon-wrapper">
+                        <span class="card-icon">🛸</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Quantum Matcher</h3>
+                        <p class="card-desc">A memory pairing grid themed with cute celestial icons. Bouncy 3D cartoon flip triggers.</p>
+                        <div class="card-footer">
+                            <span class="card-stat">Best Flips: <span id="stat-memory-flips">--</span></span>
+                            <span class="card-play-btn">LAUNCH ➔</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Global Stats Drawer Panel (Hangar Only) -->
+            <section class="hud-panel achievements-panel">
+                <h3 class="hud-label-header">🎖️ Pilot Locker (Achievements)</h3>
+                <div id="achievements-grid" class="achievements-container">
+                    <div id="badge-singularity-survivor" class="badge-item locked" title="Forced Singularity AI into 3 stalemates in a row">
+                        <div class="badge-icon">🌀</div>
+                        <div class="badge-info">
+                            <span class="badge-name">Singularity Survivor</span>
+                            <span class="badge-status">Locked</span>
+                        </div>
+                    </div>
+                    <div id="badge-hyperspace-navigator" class="badge-item locked" title="Won a Tic-Tac-Toe match in less than 5 seconds">
+                        <div class="badge-icon">🚀</div>
+                        <div class="badge-info">
+                            <span class="badge-name">Hyperspace Nav</span>
+                            <span class="badge-status">Locked</span>
+                        </div>
+                    </div>
+                    <div id="badge-system-overload" class="badge-item locked" title="Won 5 consecutive Tic-Tac-Toe matches in PVE/PVP">
+                        <div class="badge-icon">⚡</div>
+                        <div class="badge-info">
+                            <span class="badge-name">System Overload</span>
+                            <span class="badge-status">Locked</span>
+                        </div>
+                    </div>
+                    <div id="badge-galaxy-explorer" class="badge-item locked" title="Played at least one match in all 3 nebula active themes">
+                        <div class="badge-icon">🌌</div>
+                        <div class="badge-info">
+                            <span class="badge-name">Galaxy Explorer</span>
+                            <span class="badge-status">Locked</span>
+                        </div>
+                    </div>
+                    <div id="badge-asteroid-defuser" class="badge-item locked" title="Defused all safe cells in Asteroid Defusal (Minesweeper) successfully">
+                        <div class="badge-icon">☄️</div>
+                        <div class="badge-info">
+                            <span class="badge-name">Cosmic Sweeper</span>
+                            <span class="badge-status">Locked</span>
+                        </div>
+                    </div>
+                    <div id="badge-speed-demon" class="badge-item locked" title="Achieved a Combo Multiplier of 5x or higher in Pulsar Reflex">
+                        <div class="badge-icon">🔥</div>
+                        <div class="badge-info">
+                            <span class="badge-name">Speed Demon</span>
+                            <span class="badge-status">Locked</span>
+                        </div>
+                    </div>
+                    <div id="badge-perfect-brain" class="badge-item locked" title="Cleared Quantum Matcher in 12 card flips or fewer">
+                        <div class="badge-icon">🧠</div>
+                        <div class="badge-info">
+                            <span class="badge-name">Quantum Mind</span>
+                            <span class="badge-status">Locked</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Global Mission Ledger (Hangar Only) -->
+            <section class="hud-panel history-panel">
+                <div class="history-header">
+                    <h3 class="hud-label-header no-margin">📋 Mission Ledger (Flight Logs)</h3>
+                    <div class="history-actions" style="display: flex; gap: 6px; align-items: center;">
+                        <button id="btn-export-profile" class="hud-btn action-btn" title="Backup pilot profile to disk">💾 Export Profile</button>
+                        <button id="btn-import-profile" class="hud-btn action-btn" title="Restore pilot profile from disk">📂 Import Profile</button>
+                        <input type="file" id="file-import-profile" accept=".json" style="display: none;">
+                        <button id="btn-clear-history" class="hud-btn text-btn">Wipe Database</button>
+                    </div>
+                </div>
+                <div id="ledger-list" class="ledger-container">
+                    <div class="ledger-empty">No space mission logs recorded in database.</div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- App Scripts -->
+    <script src="shared.js"></script>
+    <script src="hangar.js"></script>
+</body>
+</html>

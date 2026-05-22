@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic Telemetry Portal - Cosmic Arcade</title>
+    <!-- Google Fonts for 2D Cartoon Style -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Custom Overrides for Testing Dashboard */
+        .diag-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            width: 94%;
+            max-width: 860px;
+            margin: 2rem 0;
+            z-index: 1;
+        }
+
+        .summary-card {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 1.5rem;
+            background: var(--ui-panel-bg);
+            border: var(--border-thick);
+            box-shadow: var(--shadow-flat-card);
+            border-radius: 20px;
+            text-align: center;
+            gap: 1rem;
+        }
+
+        .stat-indicator {
+            background: var(--clr-white);
+            border: var(--border-thick);
+            border-radius: 12px;
+            padding: 0.5rem 1.5rem;
+            min-width: 140px;
+            box-shadow: var(--shadow-flat);
+            color: var(--clr-outline);
+            transition: var(--t-bounce);
+        }
+
+        .stat-indicator:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-flat-hover);
+        }
+
+        .stat-number {
+            font-family: var(--font-stat);
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .status-badge {
+            font-family: var(--font-stat);
+            font-size: 1.2rem;
+            font-weight: 800;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            border: var(--border-thick);
+            color: var(--clr-outline);
+            text-transform: uppercase;
+            box-shadow: var(--shadow-flat);
+            letter-spacing: 1px;
+            background-color: var(--clr-p1);
+        }
+
+        .test-card {
+            background: var(--ui-card-bg);
+            border: var(--border-thick);
+            border-radius: 16px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-flat);
+            transition: var(--t-bounce);
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            position: relative;
+        }
+
+        .test-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: var(--shadow-flat-hover);
+        }
+
+        .test-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: var(--border-thin);
+            padding-bottom: 0.5rem;
+        }
+
+        .test-name {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--clr-bubble);
+        }
+
+        .test-result-indicator {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: var(--border-thin);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            background: #ffeaa7;
+            font-weight: bold;
+            color: var(--clr-outline);
+        }
+
+        .test-result-indicator.pass {
+            background: var(--clr-p1);
+        }
+
+        .test-result-indicator.fail {
+            background: var(--clr-danger);
+            color: white;
+        }
+
+        .assertion-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+        }
+
+        .assertion-item {
+            padding: 0.3rem 0.5rem;
+            background: rgba(12, 8, 43, 0.2);
+            border-radius: 6px;
+            border-left: 4px solid var(--clr-outline);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .assertion-item.pass {
+            border-left-color: var(--clr-p1);
+        }
+
+        .assertion-item.fail {
+            border-left-color: var(--clr-danger);
+        }
+
+        .logs-panel {
+            grid-column: 1 / -1;
+            background: var(--clr-outline);
+            border: var(--border-thick);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-flat-card);
+            font-family: monospace;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .logs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .logs-title {
+            color: var(--clr-p1);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .console-output {
+            max-height: 250px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: #d1ffea;
+            line-height: 1.4;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .log-entry.info { color: #81ecec; }
+        .log-entry.pass { color: #55efc4; }
+        .log-entry.fail { color: #ff7675; font-weight: bold; }
+        .log-entry.warn { color: #ffeaa7; }
+
+        .btn-toolbar {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .action-btn.green {
+            background-color: var(--clr-p1);
+        }
+        .action-btn.green:hover {
+            background-color: var(--clr-p1-bg);
+        }
+    </style>
+</head>
+<body class="theme-singularity">
+    <!-- Cartoon Starfield Background Particle Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Global HUD Toolbar Navigation Bar -->
+    <header class="global-navbar">
+        <div class="logo-area">
+            <span class="logo-emoji">🛡️</span>
+            <div class="logo-text">
+                <span class="logo-title">Arcade Telemetry</span>
+                <span class="logo-sector">DIAGNOSTICS PORTAL</span>
+            </div>
+        </div>
+        
+        <div class="global-utilities">
+            <!-- Theme picker bubble list -->
+            <div class="theme-selector-bubble" title="Switch Theme Matrix">
+                <button id="theme-singularity-btn" class="theme-bubble-btn active" data-theme="singularity" title="Singularity Theme"></button>
+                <button id="theme-supernova-btn" class="theme-bubble-btn" data-theme="supernova" title="Supernova Theme"></button>
+                <button id="theme-andromeda-btn" class="theme-bubble-btn" data-theme="andromeda" title="Andromeda Theme"></button>
+            </div>
+            
+            <!-- FX sound status toggle -->
+            <button id="btn-audio-toggle" class="nav-hud-btn active" title="Toggle Synthesizer Sound FX">
+                <span id="audio-icon">🔊</span>
+            </button>
+            
+            <!-- Parallax engine warp toggle -->
+            <button id="btn-particle-toggle" class="nav-hud-btn" title="Toggle Starfield Hyperdrive">
+                <span id="particle-icon">✨</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Primary Content -->
+    <main class="diag-grid">
+        <!-- Telemetry Summary Card -->
+        <section class="summary-card">
+            <div class="stat-indicator">
+                <div id="stat-tests-total" class="stat-number">0</div>
+                <div class="stat-label">Total Tests</div>
+            </div>
+            <div class="stat-indicator">
+                <div id="stat-tests-passed" class="stat-number" style="color: #26de81;">0</div>
+                <div class="stat-label">Passed</div>
+            </div>
+            <div class="stat-indicator">
+                <div id="stat-tests-failed" class="stat-number" style="color: #ff3f34;">0</div>
+                <div class="stat-label">Failed</div>
+            </div>
+            
+            <div class="status-badge" id="system-status-badge">System Warming Up...</div>
+        </section>
+
+        <!-- Test Suite Panels -->
+        <section class="test-card" id="card-ai">
+            <div class="test-title-row">
+                <span class="test-name">🧠 Tic-Tac-Toe AI Heuristics</span>
+                <div class="test-result-indicator" id="ind-ai">?</div>
+            </div>
+            <ul class="assertion-list" id="list-ai">
+                <!-- Assertions dynamic insert -->
+            </ul>
+        </section>
+
+        <section class="test-card" id="card-gameplay">
+            <div class="test-title-row">
+                <span class="test-name">🎮 Tic-Tac-Toe Win Conditions</span>
+                <div class="test-result-indicator" id="ind-gameplay">?</div>
+            </div>
+            <ul class="assertion-list" id="list-gameplay">
+                <!-- Assertions dynamic insert -->
+            </ul>
+        </section>
+
+        <section class="test-card" id="card-db">
+            <div class="test-title-row">
+                <span class="test-name">💾 Storage Validation & Healing</span>
+                <div class="test-result-indicator" id="ind-db">?</div>
+            </div>
+            <ul class="assertion-list" id="list-db">
+                <!-- Assertions dynamic insert -->
+            </ul>
+        </section>
+
+        <section class="test-card" id="card-mines">
+            <div class="test-title-row">
+                <span class="test-name">☄️ Minesweeper Safe Start</span>
+                <div class="test-result-indicator" id="ind-mines">?</div>
+            </div>
+            <ul class="assertion-list" id="list-mines">
+                <!-- Assertions dynamic insert -->
+            </ul>
+        </section>
+
+        <section class="test-card" id="card-memory">
+            <div class="test-title-row">
+                <span class="test-name">🃏 Memory Matcher Protection</span>
+                <div class="test-result-indicator" id="ind-memory">?</div>
+            </div>
+            <ul class="assertion-list" id="list-memory">
+                <!-- Assertions dynamic insert -->
+            </ul>
+        </section>
+
+        <!-- Logger Console panel -->
+        <section class="logs-panel">
+            <div class="logs-header">
+                <span class="logs-title">📟 TELEMETRY SYSTEM LOGS</span>
+                <div class="btn-toolbar">
+                    <button id="btn-run-tests" class="hud-btn action-btn green" style="padding: 0.4rem 1.2rem; font-size: 0.85rem; border: var(--border-thin);">⚡ Run Diagnostics</button>
+                    <a href="index.html" class="hud-btn action-btn" style="padding: 0.4rem 1.2rem; font-size: 0.85rem; border: var(--border-thin); text-decoration: none; text-align: center; color: var(--clr-outline);">🛸 Back to Hangar</a>
+                </div>
+            </div>
+            <div class="console-output" id="console-logs">
+                <div class="log-entry info">[system] Bootstrapping Diagnostic Telemetry Framework...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- App Scripts -->
+    <script src="shared.js"></script>
+    <script src="tests.js"></script>
+</body>
+</html>

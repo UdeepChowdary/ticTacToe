@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quantum Tic-Tac-Toe - Play local Pass & Play, vs Unbeatable AI, or run simulation duels in a 2D space arcade.">
+    <title>Quantum Tic-Tac-Toe - Cosmic Arcade</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- App Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-singularity">
+    <!-- Live Rendered 2D Space Cartoon Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Global Header HUD -->
+    <header class="global-navbar">
+        <div class="logo-area">
+            <span class="logo-emoji">🪐</span>
+            <div class="logo-text">
+                <h1 class="logo-title">COSMIC ARCADE</h1>
+                <span class="logo-sector">SECTOR: ALPHA-9</span>
+            </div>
+        </div>
+        
+        <div class="global-utilities">
+            <!-- Theme Matrix Toggle -->
+            <div class="theme-selector-bubble">
+                <button id="theme-singularity-btn" class="theme-bubble-btn active" data-theme="singularity" title="Singularity Theme"></button>
+                <button id="theme-supernova-btn" class="theme-bubble-btn" data-theme="supernova" title="Supernova Theme"></button>
+                <button id="theme-andromeda-btn" class="theme-bubble-btn" data-theme="andromeda" title="Andromeda Theme"></button>
+            </div>
+            
+            <!-- Synth Sound FX Switch -->
+            <button id="btn-audio-toggle" class="nav-hud-btn active" aria-label="Toggle Cosmic Audio" title="Toggle Sound Synth">
+                <span id="audio-icon">🔊</span>
+            </button>
+            
+            <!-- Particle Background Switch -->
+            <button id="btn-particle-toggle" class="nav-hud-btn active" aria-label="Toggle Comic Stars" title="Toggle Floating Sparkles">
+                <span id="particle-icon">⭐</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="cosmic-container">
+        <!-- active-game-viewport -->
+        <section id="tictactoe-view" class="active-game-viewport">
+            
+            <!-- Viewport Toolbar -->
+            <div class="viewport-toolbar">
+                <a href="index.html" id="btn-back-to-hangar" class="hud-btn back-btn text-decoration-none">◀ RETURN TO HANGAR</a>
+                <span id="active-game-title" class="active-game-title">QUANTUM TIC-TAC-TOE</span>
+                <div class="size-container">
+                    <button id="size-3x3" class="hud-btn size-btn active" data-size="3">3x3</button>
+                    <button id="size-4x4" class="hud-btn size-btn" data-size="4">4x4</button>
+                </div>
+            </div>
+
+            <!-- Holographic Replay Banner (Hidden by default) -->
+            <div id="replay-banner" class="hud-panel replay-banner-drawer hidden">
+                <div class="replay-banner-content">
+                    <span class="replay-glow-indicator">🔴 HOLOGRAPHIC REPLAY PLAYBACK ACTIVE</span>
+                    <button id="btn-stop-replay" class="hud-btn text-btn">TERMINATE REPLAY</button>
+                </div>
+            </div>
+
+            <!-- Game View Area -->
+            <div class="game-view">
+                
+                <!-- Scoreboard HUD -->
+                <div class="scoreboard">
+                    <!-- Nova P1 Card -->
+                    <div id="hud-player-x" class="hud-score-card active" data-symbol="X">
+                        <div class="card-content">
+                            <span class="player-symbol p1-text">✕</span>
+                            <div class="player-info">
+                                <span id="p1-label" class="player-name">NOVA (P1)</span>
+                                <span class="player-status">Active Vector</span>
+                            </div>
+                            <span id="score-p1" class="player-score">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Scoreboard Divider -->
+                    <div class="score-divider">
+                        <span class="vs-text">VS</span>
+                        <div class="draw-card">
+                            <span class="draw-label">STALEMATES</span>
+                            <span id="score-draw" class="draw-score">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Vortex P2/AI Card -->
+                    <div id="hud-player-o" class="hud-score-card" data-symbol="O">
+                        <div class="card-content">
+                            <span class="player-symbol p2-text">◯</span>
+                            <div class="player-info">
+                                <span id="p2-label" class="player-name">VORTEX (P2)</span>
+                                <span class="player-status">Waiting</span>
+                            </div>
+                            <span id="score-p2" class="player-score">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Board Container -->
+                <div class="board-container">
+                    <!-- Game Grid Board -->
+                    <div id="game-board" class="cosmic-grid grid-3x3">
+                        <!-- Dynamic cells injected by JS -->
+                    </div>
+
+                    <!-- Dynamic Win Stroke Overlay SVG -->
+                    <svg id="winning-svg" class="winning-line-svg" viewBox="0 0 300 300" preserveAspectRatio="none">
+                        <line id="winning-line" x1="0" y1="0" x2="0" y2="0" />
+                    </svg>
+                </div>
+
+                <!-- Status Console Panel -->
+                <div class="hud-panel status-panel">
+                    <div class="status-content">
+                        <span class="status-light-indicator"></span>
+                        <span id="status-message" class="status-msg">Initializing spatial coordinate grids...</span>
+                    </div>
+                    <button id="btn-ttt-reset" class="hud-btn reset-btn">Reset Grid</button>
+                </div>
+
+                <!-- Mode & Parameter Controls -->
+                <div class="game-controls">
+                    <!-- Game Mode Tabs -->
+                    <div class="control-group">
+                        <span class="hud-label">🕹️ Flight Mode</span>
+                        <div class="tabs-container">
+                            <button class="hud-tab active" data-mode="pvp">Local PvP</button>
+                            <button class="hud-tab" data-mode="pve">Vs Cosmic AI</button>
+                            <button class="hud-tab" data-mode="simulation">Simulation Duel</button>
+                        </div>
+                    </div>
+
+                    <!-- AI Difficulty Settings (Hidden by default) -->
+                    <div id="ai-settings" class="control-group hidden">
+                        <span class="hud-label">🤖 Cosmic AI Difficulty</span>
+                        <div class="difficulty-container">
+                            <button class="hud-btn diff-btn active" data-diff="easy">NEBULA (EASY)</button>
+                            <button class="hud-btn diff-btn" data-diff="medium">SUPERNOVA (MEDIUM)</button>
+                            <button class="hud-btn diff-btn" data-diff="hard">SINGULARITY (UNBEATABLE)</button>
+                        </div>
+                    </div>
+
+                    <!-- Simulation Delay Settings (Hidden by default) -->
+                    <div id="sim-settings" class="control-group hidden">
+                        <span class="hud-label">⚡ Warp Simulation Velocity</span>
+                        <div class="sim-speed-container">
+                            <button class="hud-btn speed-btn" data-delay="1500">Sub-Light (Slow)</button>
+                            <button class="hud-btn speed-btn active" data-delay="800">Light-Speed (Medium)</button>
+                            <button class="hud-btn speed-btn" data-delay="150">Hyperdrive (Warp)</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Holographic End Dialog Overlay Screen -->
+    <div id="overlay-screen" class="hologram-modal">
+        <div class="hologram-content">
+            <h2 id="modal-title" class="glow-p1-text">SECTOR CONQUERED</h2>
+            <div class="hologram-divider"></div>
+            <div class="hologram-body">
+                <p id="modal-message" class="hologram-desc">Successfully secured all space coordinates!</p>
+                <div id="modal-streak-container" class="streak-badge hidden">
+                    🔥 <span id="modal-streak-text">Active Streak: 0</span>
+                </div>
+            </div>
+            <button id="btn-play-again" class="hud-btn pulse-btn">DEFEND AGAIN ➔</button>
+        </div>
+    </div>
+
+    <!-- App Scripts -->
+    <script src="shared.js"></script>
+    <script src="tictactoe.js"></script>
+</body>
+</html>

@@ -1,0 +1,1793 @@
+/* ==========================================================================
+   COSMIC ARCADE HANGAR - 2D CARTOON NEO-COMIC DESIGN SYSTEM
+   ========================================================================== */
+
+/* Design Tokens & Theme Matrices */
+:root {
+    --font-heading: 'Fredoka', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-body: 'Fredoka', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-stat: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    
+    /* Core Outlines & Shadows */
+    --clr-outline: #0c082b;
+    --border-thick: 4px solid var(--clr-outline);
+    --border-thin: 2px solid var(--clr-outline);
+    
+    --shadow-flat: 6px 6px 0px var(--clr-outline);
+    --shadow-flat-hover: 8px 8px 0px var(--clr-outline);
+    --shadow-flat-active: 2px 2px 0px var(--clr-outline);
+    --shadow-flat-card: 10px 10px 0px var(--clr-outline);
+    
+    /* Global Accents */
+    --clr-gold: #ffbd00;
+    --clr-gold-light: #fff3c4;
+    --clr-white: #ffffff;
+    --clr-danger: #ff0055;
+    
+    --t-bounce: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --t-fast: all 0.1s ease-out;
+}
+
+/* 1. Singularity Matrix (Bubblegum Candy: Hot Pink, Aqua, Soft Purple) */
+body.theme-singularity {
+    --bg-dark: #190933;
+    --bg-nebula: radial-gradient(circle at 50% 50%, #291152 0%, #110526 100%);
+    --ui-panel-bg: #3c1e70;
+    --ui-card-bg: #4a2885;
+    
+    --clr-p1: #00f2ff; /* Cyber Cyan */
+    --clr-p1-bg: #00a8b3;
+    --clr-p2: #ff007f; /* Candy Pink */
+    --clr-p2-bg: #b30059;
+    
+    --clr-bubble: #e2c4ff;
+    --clr-accent: #00f2ff;
+}
+
+/* 2. Supernova Matrix (Solar Flare: Fire Red, Sun Orange, Charcoal) */
+body.theme-supernova {
+    --bg-dark: #2d0b0b;
+    --bg-nebula: radial-gradient(circle at 50% 50%, #4a1515 0%, #1a0505 100%);
+    --ui-panel-bg: #702020;
+    --ui-card-bg: #852b2b;
+    
+    --clr-p1: #ffa200; /* Gold */
+    --clr-p1-bg: #b37100;
+    --clr-p2: #ff3c00; /* Fire Red */
+    --clr-p2-bg: #b32a00;
+    
+    --clr-bubble: #ffebc4;
+    --clr-accent: #ffa200;
+}
+
+/* 3. Andromeda Matrix (Slime Nebula: Toxic Green, Nebula Violet, Teal) */
+body.theme-andromeda {
+    --bg-dark: #051d24;
+    --bg-nebula: radial-gradient(circle at 50% 50%, #0d3842 0%, #031014 100%);
+    --ui-panel-bg: #14505c;
+    --ui-card-bg: #1f6b7a;
+    
+    --clr-p1: #00ffaa; /* Mint Green */
+    --clr-p1-bg: #00b377;
+    --clr-p2: #a74eff; /* Bubbly Purple */
+    --clr-p2-bg: #742ab8;
+    
+    --clr-bubble: #c4fff2;
+    --clr-accent: #00ffaa;
+}
+
+/* Base Styles & Custom Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: var(--bg-nebula);
+    color: var(--clr-white);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 2rem 0;
+    transition: background 0.5s ease-in-out;
+}
+
+/* Cartoon Starfield Canvas background */
+#space-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Scrollbar styling */
+body::-webkit-scrollbar {
+    width: 12px;
+}
+body::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+    border-left: var(--border-thick);
+}
+body::-webkit-scrollbar-thumb {
+    background: var(--clr-outline);
+    border: 3px solid var(--bg-dark);
+    border-radius: 6px;
+}
+body::-webkit-scrollbar-thumb:hover {
+    background: var(--clr-p1);
+}
+
+/* ==========================================================================
+   GLOBAL NAVBAR HUD
+   ========================================================================== */
+.global-navbar {
+    position: relative;
+    z-index: 10;
+    width: 94%;
+    max-width: 760px;
+    background: var(--ui-panel-bg);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat);
+    border-radius: 16px;
+    padding: 0.8rem 1.2rem;
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--t-bounce);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-emoji {
+    font-size: 2.2rem;
+    animation: rotate-bubbly 4s infinite linear;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--clr-gold);
+    -webkit-text-stroke: 1.5px var(--clr-outline);
+    text-shadow: 2px 2px 0px var(--clr-outline);
+}
+
+.logo-sector {
+    font-family: var(--font-stat);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--clr-p1);
+}
+
+.global-utilities {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Theme Matrix switches inside bubbles */
+.theme-selector-bubble {
+    display: flex;
+    gap: 6px;
+    background: var(--clr-outline);
+    border-radius: 30px;
+    padding: 4px 8px;
+}
+
+.theme-bubble-btn {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    cursor: pointer;
+    outline: none;
+    transition: var(--t-bounce);
+}
+
+.theme-bubble-btn:hover {
+    transform: scale(1.3);
+}
+
+.theme-bubble-btn.active {
+    border-color: var(--clr-outline);
+    transform: scale(1.4);
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
+.theme-bubble-btn[data-theme="singularity"] { background-color: #ff007f; }
+.theme-bubble-btn[data-theme="supernova"] { background-color: #ff3c00; }
+.theme-bubble-btn[data-theme="andromeda"] { background-color: #00ffaa; }
+
+/* Global Navigation Circle Buttons */
+.nav-hud-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--clr-white);
+    border: var(--border-thin);
+    color: var(--clr-outline);
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    outline: none;
+    transition: var(--t-bounce);
+    box-shadow: 2px 2px 0px var(--clr-outline);
+}
+
+.nav-hud-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px var(--clr-outline);
+    background: var(--clr-bubble);
+}
+
+.nav-hud-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px var(--clr-outline);
+}
+
+.nav-hud-btn.active {
+    background: var(--clr-gold);
+    color: var(--clr-outline);
+}
+
+/* ==========================================================================
+   MAIN APP GRID CONTAINER
+   ========================================================================== */
+.cosmic-container {
+    position: relative;
+    z-index: 5;
+    width: 94%;
+    max-width: 760px;
+    margin-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+/* Base Panel Styles */
+.hud-panel {
+    background: var(--ui-panel-bg);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat);
+    border-radius: 16px;
+    padding: 1.2rem;
+    position: relative;
+    transition: var(--t-bounce);
+}
+
+.hud-panel:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-flat-hover);
+}
+
+.hud-label-header {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--clr-gold);
+    -webkit-text-stroke: 1px var(--clr-outline);
+    text-shadow: 1.5px 1.5px 0px var(--clr-outline);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+}
+
+/* Standard Button */
+.hud-btn {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    border: var(--border-thin);
+    box-shadow: var(--shadow-flat-active);
+    cursor: pointer;
+    outline: none;
+    transition: var(--t-fast);
+    text-transform: uppercase;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.hud-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px var(--clr-outline);
+}
+
+.hud-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px var(--clr-outline);
+}
+
+/* ==========================================================================
+   HANGAR VIEW (HOME VIEW DASHBOARD)
+   ========================================================================== */
+.hangar-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.hangar-hero {
+    background: var(--ui-panel-bg);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: var(--t-bounce);
+}
+
+.hangar-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--clr-p1);
+    -webkit-text-stroke: 1.5px var(--clr-outline);
+    text-shadow: 3px 3px 0px var(--clr-outline);
+    margin-bottom: 0.3rem;
+}
+
+.hangar-subtitle {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--clr-bubble);
+}
+
+/* Bento Card grid layout */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+}
+
+.bento-card {
+    background: var(--ui-card-bg);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat);
+    border-radius: 16px;
+    padding: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: var(--t-bounce);
+    position: relative;
+    overflow: hidden;
+}
+
+.bento-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.bento-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-flat-card);
+}
+
+.bento-card:active {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-flat-active);
+}
+
+.card-icon-wrapper {
+    background: var(--clr-outline);
+    border-radius: 12px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #ffffff;
+}
+
+.card-icon {
+    font-size: 1.8rem;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 6px;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--clr-white);
+    -webkit-text-stroke: 0.8px var(--clr-outline);
+    text-shadow: 1.5px 1.5px 0px var(--clr-outline);
+}
+
+.card-desc {
+    font-size: 0.8rem;
+    color: var(--clr-bubble);
+    line-height: 1.4;
+    flex: 1;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: var(--border-thin);
+}
+
+.card-stat {
+    font-family: var(--font-stat);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--clr-gold);
+}
+
+.card-play-btn {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--clr-p1);
+    -webkit-text-stroke: 0.5px var(--clr-outline);
+    text-shadow: 1px 1px 0px var(--clr-outline);
+}
+
+/* Bento Card specific colors */
+.card-tictactoe:hover .card-play-btn { color: var(--clr-p1); }
+.card-minesweeper:hover .card-play-btn { color: var(--clr-p2); }
+.card-clicker:hover .card-play-btn { color: var(--clr-gold); }
+.card-memory:hover .card-play-btn { color: var(--clr-p1); }
+
+/* ==========================================================================
+   ACTIVE GAME VIEWPORT & TOOLBAR
+   ========================================================================== */
+.active-game-viewport {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    animation: bounce-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.viewport-toolbar {
+    background: var(--ui-panel-bg);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat);
+    border-radius: 16px;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.back-btn {
+    background: var(--clr-danger);
+    color: var(--clr-white);
+}
+
+.active-game-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--clr-gold);
+    -webkit-text-stroke: 1.2px var(--clr-outline);
+    text-shadow: 2px 2px 0px var(--clr-outline);
+    text-transform: uppercase;
+}
+
+.game-view {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.game-hud-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+/* ==========================================================================
+   1. TIC TAC TOE VIEW SPECIFICS
+   ========================================================================== */
+.game-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.control-group {
+    width: 100%;
+}
+
+.hud-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--clr-bubble);
+    margin-bottom: 4px;
+    display: block;
+    letter-spacing: 0.5px;
+}
+
+.tabs-container {
+    display: flex;
+    background: var(--clr-outline);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+}
+
+.hud-tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--t-bounce);
+}
+
+.hud-tab:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.hud-tab.active {
+    background: var(--clr-p1);
+    color: var(--clr-outline);
+    border: var(--border-thin);
+    box-shadow: 2px 2px 0px var(--clr-outline);
+}
+
+/* Difficulty & sizes selectors button panels */
+.difficulty-container, .sim-speed-container, .size-container {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+}
+
+.size-btn, .diff-btn, .speed-btn {
+    background: var(--ui-card-bg);
+    color: #ffffff;
+}
+
+.size-btn.active, .diff-btn.active, .speed-btn.active {
+    background: var(--clr-gold);
+    color: var(--clr-outline);
+    border: var(--border-thin);
+    box-shadow: 2px 2px 0px var(--clr-outline);
+}
+
+/* TTT Scoreboard */
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    gap: 8px;
+}
+
+.hud-score-card {
+    flex: 1;
+    background: var(--ui-card-bg);
+    border: var(--border-thin);
+    border-radius: 12px;
+    padding: 0.5rem 0.8rem;
+    position: relative;
+    transition: var(--t-bounce);
+}
+
+.hud-score-card.active {
+    background: var(--clr-white);
+    color: var(--clr-outline);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px var(--clr-outline);
+}
+
+.hud-score-card.active .p1-text,
+.hud-score-card.active .p2-text {
+    text-shadow: none !important;
+}
+
+.hud-score-card.active[data-symbol="X"] {
+    border-color: var(--clr-p1);
+    background: var(--clr-bubble);
+}
+
+.hud-score-card.active[data-symbol="O"] {
+    border-color: var(--clr-p2);
+    background: #ffc4e1;
+}
+
+.card-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.player-symbol {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.p1-text {
+    color: var(--clr-p1);
+    -webkit-text-stroke: 1px var(--clr-outline);
+    text-shadow: 2px 2px 0px var(--clr-outline);
+}
+
+.p2-text {
+    color: var(--clr-p2);
+    -webkit-text-stroke: 1px var(--clr-outline);
+    text-shadow: 2px 2px 0px var(--clr-outline);
+}
+
+.player-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.player-name {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.player-status {
+    font-size: 0.65rem;
+    color: var(--clr-bubble);
+    text-transform: uppercase;
+    margin-top: 1px;
+}
+
+.hud-score-card.active .player-status {
+    color: var(--clr-outline);
+    font-weight: 700;
+    animation: blink-soft 1s infinite alternate;
+}
+
+.player-score {
+    font-family: var(--font-stat);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.score-divider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.2rem;
+}
+
+.vs-text {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--clr-bubble);
+    -webkit-text-stroke: 0.5px var(--clr-outline);
+    text-shadow: 1px 1px 0px var(--clr-outline);
+}
+
+.draw-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.draw-label {
+    font-size: 0.55rem;
+    font-weight: 700;
+    color: var(--clr-bubble);
+}
+
+.draw-score {
+    font-family: var(--font-stat);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+/* Board Game Container */
+.board-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--ui-panel-bg);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat);
+    border-radius: 16px;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.winning-line-svg {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    width: calc(100% - 2rem);
+    height: calc(100% - 2rem);
+    z-index: 10;
+    pointer-events: none;
+}
+
+#winning-line {
+    stroke: var(--clr-gold);
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    filter: drop-shadow(3px 3px 0px var(--clr-outline));
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.line-draw-active {
+    stroke-dashoffset: 0 !important;
+}
+
+/* Grid layout */
+.cosmic-grid {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.cosmic-grid.grid-3x3 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
+.cosmic-grid.grid-4x4 {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+}
+
+/* Cells */
+.grid-cell {
+    background: var(--ui-card-bg);
+    border: var(--border-thin);
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    overflow: hidden;
+    transition: var(--t-bounce);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 3px 3px 0px var(--clr-outline);
+}
+
+.grid-cell:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--clr-outline);
+    background: var(--clr-bubble);
+}
+
+.grid-cell:focus,
+.grid-cell:focus-visible {
+    outline: none;
+    border-color: var(--clr-p1);
+    box-shadow: 0 0 0 4px var(--clr-p1), 4px 4px 0px var(--clr-outline);
+    transform: scale(1.03);
+}
+
+.grid-cell:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--clr-outline);
+}
+
+.grid-cell:disabled {
+    cursor: not-allowed;
+}
+
+.grid-cell .cell-mark {
+    font-size: 2.8rem;
+    font-weight: 900;
+    animation: pop-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.grid-4x4 .grid-cell .cell-mark {
+    font-size: 2rem;
+}
+
+.grid-cell .cell-mark.x-mark {
+    color: var(--clr-p1);
+    -webkit-text-stroke: 1.5px var(--clr-outline);
+    text-shadow: 3px 3px 0px var(--clr-outline);
+}
+
+.grid-cell .cell-mark.o-mark {
+    color: var(--clr-p2);
+    -webkit-text-stroke: 1.5px var(--clr-outline);
+    text-shadow: 3px 3px 0px var(--clr-outline);
+}
+
+/* Hover Previews */
+.grid-cell.preview-x::after {
+    content: '✕';
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--clr-p1);
+    opacity: 0.3;
+    transition: var(--t-fast);
+}
+
+.grid-cell.preview-o::after {
+    content: '◯';
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--clr-p2);
+    opacity: 0.3;
+    transition: var(--t-fast);
+}
+
+.grid-cell.winner-cell {
+    background: var(--clr-gold) !important;
+    animation: cell-bubble-bounce 1s infinite alternate;
+}
+
+.grid-cell.winner-cell .cell-mark {
+    color: var(--clr-white) !important;
+    text-shadow: 3px 3px 0px var(--clr-outline) !important;
+}
+
+/* Status Panels */
+.status-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 0.8rem 1.2rem;
+}
+
+.status-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.status-light-indicator, .ms-status-light, .clicker-status-light, .memory-status-light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--clr-outline);
+    background-color: var(--clr-p1);
+    box-shadow: 2px 2px 0px var(--clr-outline);
+    transition: var(--t-bounce);
+}
+
+.status-light-indicator.thinking {
+    background-color: var(--clr-gold);
+    animation: blink-soft 0.4s infinite alternate;
+}
+
+.status-light-indicator.game-over {
+    background-color: var(--clr-danger);
+}
+
+.status-msg {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--clr-white);
+    line-height: 1.3;
+}
+
+.reset-btn {
+    background: var(--clr-gold);
+    color: var(--clr-outline);
+}
+
+/* ==========================================================================
+   2. ASTEROID DEFUSAL SPECIFICS (SPACE MINESWEEPER)
+   ========================================================================== */
+.ms-hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.2rem;
+}
+
+.ms-hud-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ms-hud-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--clr-bubble);
+}
+
+.ms-hud-val {
+    font-family: var(--font-stat);
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--clr-p1);
+    -webkit-text-stroke: 0.5px var(--clr-outline);
+    text-shadow: 1.5px 1.5px 0px var(--clr-outline);
+}
+
+.ms-face-btn {
+    font-size: 1.3rem;
+    padding: 0.3rem 0.5rem;
+    background: var(--clr-gold);
+    box-shadow: var(--shadow-flat-active);
+}
+
+.ms-board-container {
+    aspect-ratio: 1 / 1;
+}
+
+.minesweeper-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+}
+
+.ms-cell {
+    background: var(--ui-card-bg);
+    border: var(--border-thin);
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px var(--clr-outline);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-stat);
+    font-size: 1.1rem;
+    font-weight: 800;
+    transition: var(--t-bounce);
+}
+
+.ms-cell:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px var(--clr-outline);
+    background: var(--clr-bubble);
+}
+
+.ms-cell:focus,
+.ms-cell:focus-visible {
+    outline: none;
+    border-color: var(--clr-p1);
+    box-shadow: 0 0 0 3px var(--clr-p1), 3px 3px 0px var(--clr-outline);
+    transform: scale(1.05);
+}
+
+.ms-cell.revealed:focus,
+.ms-cell.revealed:focus-visible {
+    outline: none;
+    border-color: var(--clr-p1);
+    box-shadow: 0 0 0 3px var(--clr-p1), inset 1px 1px 3px rgba(0,0,0,0.5);
+    transform: none;
+}
+
+.ms-cell:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px var(--clr-outline);
+}
+
+.ms-cell.revealed {
+    background: #00000030;
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.5);
+    cursor: default;
+    transform: none !important;
+}
+
+.ms-cell.revealed:hover {
+    background: #00000030;
+}
+
+.ms-cell.flagged {
+    background: var(--clr-gold);
+    animation: pop-in 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.ms-cell.mined {
+    background: var(--clr-danger);
+    color: #ffffff;
+}
+
+/* Number colors for open counts */
+.ms-cell.num-1 { color: #00f2ff; }
+.ms-cell.num-2 { color: #00ffaa; }
+.ms-cell.num-3 { color: #ffebc4; }
+.ms-cell.num-4 { color: #ffa200; }
+.ms-cell.num-5 { color: #ff007f; }
+.ms-cell.num-6 { color: #bd5eff; }
+.ms-cell.num-7 { color: #ff0055; }
+.ms-cell.num-8 { color: #ffffff; }
+
+/* ==========================================================================
+   3. PULSAR REFLEX SPECIFICS (SPEED CLICKER)
+   ========================================================================== */
+.clicker-hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.2rem;
+}
+
+.clicker-arena-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--ui-panel-bg);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat);
+    border-radius: 16px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.clicker-time-progress-bar {
+    width: 100%;
+    height: 16px;
+    background: var(--clr-outline);
+    border-radius: 20px;
+    border: var(--border-thin);
+    overflow: hidden;
+}
+
+.time-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--clr-p1) 0%, var(--clr-p2) 100%);
+    transition: width 0.1s linear;
+}
+
+.clicker-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px;
+    width: 100%;
+    flex: 1;
+}
+
+.clicker-cell {
+    background: var(--ui-card-bg);
+    border: var(--border-thin);
+    border-radius: 12px;
+    box-shadow: 3px 3px 0px var(--clr-outline);
+    position: relative;
+    cursor: default;
+    transition: var(--t-bounce);
+}
+
+.clicker-cell.active-target {
+    background: var(--clr-bubble);
+    cursor: pointer;
+}
+
+/* Spawning pulsar circle animations inside cell */
+.pulsar-target {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    background: var(--clr-p1);
+    border: var(--border-thick);
+    box-shadow: 4px 4px 0px var(--clr-outline);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    animation: scale-pulsar-pop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.pulsar-decay-ring {
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    width: 90%;
+    height: 90%;
+    border-radius: 50%;
+    border: 3px dashed var(--clr-p2);
+    pointer-events: none;
+    animation: rotate-bubbly 3s infinite linear;
+}
+
+.clicker-overlay-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(12, 8, 43, 0.95);
+    border-radius: 12px;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+    gap: 12px;
+}
+
+.clicker-overlay-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--clr-gold);
+    -webkit-text-stroke: 1px var(--clr-outline);
+    text-shadow: 2px 2px 0px var(--clr-outline);
+}
+
+.clicker-overlay-desc {
+    font-size: 0.9rem;
+    color: var(--clr-white);
+    max-width: 280px;
+}
+
+.clicker-start-btn {
+    background: var(--clr-p1);
+    color: var(--clr-outline);
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+    box-shadow: var(--shadow-flat);
+}
+
+/* ==========================================================================
+   4. QUANTUM MATCHER SPECIFICS (MEMORY PAIRS)
+   ========================================================================== */
+.memory-hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.2rem;
+}
+
+.memory-board-container {
+    aspect-ratio: 1 / 1;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+}
+
+/* Card item structural flipping */
+.memory-card {
+    position: relative;
+    cursor: pointer;
+    perspective: 800px;
+    transition: var(--t-bounce);
+}
+
+.memory-card:focus,
+.memory-card:focus-visible {
+    outline: none;
+}
+
+.memory-card:focus .memory-card-inner,
+.memory-card:focus-visible .memory-card-inner {
+    border-color: var(--clr-p1);
+    box-shadow: 0 0 0 5px var(--clr-p1), 6px 6px 0px var(--clr-outline);
+    transform: scale(1.05);
+}
+
+.memory-card:focus.flipped .memory-card-inner,
+.memory-card:focus-visible.flipped .memory-card-inner {
+    transform: rotateY(180deg) scale(1.05);
+}
+
+.memory-card-inner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: var(--border-thick);
+    border-radius: 12px;
+    box-shadow: 3px 3px 0px var(--clr-outline);
+}
+
+.memory-card.flipped .memory-card-inner {
+    transform: rotateY(180deg);
+}
+
+.memory-card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.memory-card-front {
+    background: var(--ui-card-bg);
+    color: var(--clr-p1);
+}
+
+.memory-card-front::after {
+    content: '❓';
+    font-size: 1.6rem;
+}
+
+.memory-card-back {
+    background: var(--clr-bubble);
+    transform: rotateY(180deg);
+    font-size: 2.2rem;
+}
+
+.memory-card.matched .memory-card-inner {
+    border-color: var(--clr-gold);
+    animation: pop-in 0.3s forwards, cell-bubble-bounce 1.5s infinite alternate;
+}
+
+/* ==========================================================================
+   ACHIEVEMENTS BADGES LOCKER
+   ========================================================================== */
+.achievements-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.achievements-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.badge-item {
+    background: var(--ui-card-bg);
+    border: var(--border-thin);
+    border-radius: 12px;
+    padding: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--t-bounce);
+    box-shadow: 2px 2px 0px var(--clr-outline);
+}
+
+.badge-item.locked {
+    opacity: 0.5;
+    filter: grayscale(1);
+}
+
+.badge-item.unlocked {
+    background: var(--clr-gold-light);
+    color: var(--clr-outline);
+    border-color: var(--clr-gold);
+    border-width: 2px;
+    opacity: 1;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px var(--clr-outline);
+    animation: badge-pulse 2s infinite alternate;
+}
+
+.badge-icon {
+    font-size: 1.4rem;
+    background: var(--clr-outline);
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ffffff;
+}
+
+.badge-item.unlocked .badge-icon {
+    background: var(--clr-gold);
+    border-color: var(--clr-outline);
+}
+
+.badge-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.badge-name {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    -webkit-text-stroke: 0.4px var(--clr-outline);
+    text-shadow: 1px 1px 0px var(--clr-outline);
+}
+
+.badge-item.unlocked .badge-name {
+    color: var(--clr-outline);
+    text-shadow: none;
+    -webkit-text-stroke: none;
+}
+
+.badge-status {
+    font-size: 0.6rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--clr-bubble);
+    margin-top: 1px;
+}
+
+.badge-item.unlocked .badge-status {
+    color: var(--clr-p2-bg);
+}
+
+/* ==========================================================================
+   MISSION LEDGER ROWS
+   ========================================================================== */
+.history-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+.text-btn {
+    background: var(--clr-danger) !important;
+    color: var(--clr-white) !important;
+    padding: 0.3rem 0.6rem !important;
+    border-radius: 6px !important;
+    font-size: 0.7rem !important;
+}
+
+.action-btn {
+    background: var(--clr-p1) !important;
+    color: var(--clr-outline) !important;
+    padding: 0.3rem 0.6rem !important;
+    border-radius: 6px !important;
+    font-size: 0.7rem !important;
+}
+
+.ledger-container {
+    max-height: 160px;
+    overflow-y: auto;
+    background: var(--clr-outline);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px;
+    border: var(--border-thin);
+}
+
+.ledger-empty {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--clr-bubble);
+    padding: 1.5rem 0;
+}
+
+.ledger-row {
+    background: var(--ui-card-bg);
+    border: var(--border-thin);
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    transition: var(--t-fast);
+}
+
+.ledger-row:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0px var(--clr-outline);
+    background: var(--clr-bubble);
+}
+
+.ledger-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.ledger-mode {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.ledger-meta {
+    font-size: 0.6rem;
+    color: var(--clr-bubble);
+    margin-top: 1px;
+}
+
+.ledger-result {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-align: right;
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: var(--border-thin);
+    box-shadow: 1px 1px 0px var(--clr-outline);
+}
+
+.ledger-result.win-p1 {
+    background: var(--clr-p1);
+    color: var(--clr-outline);
+}
+
+.ledger-result.win-p2 {
+    background: var(--clr-p2);
+    color: var(--clr-white);
+}
+
+.ledger-result.draw {
+    background: var(--clr-white);
+    color: var(--clr-outline);
+}
+
+.replay-action-btn {
+    background: var(--clr-gold) !important;
+    color: var(--clr-outline) !important;
+    font-size: 0.6rem !important;
+    padding: 0.2rem 0.4rem !important;
+    box-shadow: 1px 1px 0px var(--clr-outline) !important;
+}
+
+/* ==========================================================================
+   REPLAY OVERLAY BANNER
+   ========================================================================== */
+.replay-status-banner {
+    background: var(--clr-outline);
+    border: var(--border-thick);
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow-flat);
+    animation: replay-border-pulse 1.5s infinite alternate;
+}
+
+.pulse-dot {
+    animation: blink-soft 0.4s infinite alternate;
+}
+
+.banner-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--clr-p2);
+}
+
+.stop-replay-btn {
+    background: var(--clr-danger) !important;
+    color: var(--clr-white) !important;
+    padding: 0.2rem 0.5rem !important;
+    font-size: 0.65rem !important;
+}
+
+/* ==========================================================================
+   HOLOGRAM DIALOG SCREEN MODAL
+   ========================================================================== */
+.hologram-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(12, 8, 43, 0.75);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-out;
+}
+
+.hologram-modal.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.hologram-content {
+    background: var(--ui-panel-bg);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-flat-card);
+    width: 90%;
+    max-width: 400px;
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transform: scale(0.8) translateY(30px);
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hologram-modal.active .hologram-content {
+    transform: scale(1) translateY(0);
+}
+
+.glow-p1-text {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--clr-gold);
+    -webkit-text-stroke: 1.2px var(--clr-outline);
+    text-shadow: 2px 2px 0px var(--clr-outline);
+}
+
+.glow-p2-text {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--clr-p2);
+    -webkit-text-stroke: 1.2px var(--clr-outline);
+    text-shadow: 2px 2px 0px var(--clr-outline);
+}
+
+.hologram-divider {
+    height: 4px;
+    width: 60px;
+    background: var(--clr-outline);
+    border-radius: 20px;
+    margin: 0.6rem 0;
+}
+
+.hologram-body {
+    margin: 1rem 0;
+}
+
+.hologram-desc {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--clr-white);
+    line-height: 1.4;
+}
+
+.streak-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--clr-gold);
+    border: var(--border-thin);
+    padding: 0.3rem 0.6rem;
+    border-radius: 20px;
+    margin-top: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--clr-outline);
+    box-shadow: 2px 2px 0px var(--clr-outline);
+}
+
+.pulse-btn {
+    background: var(--clr-p1);
+    color: var(--clr-outline);
+    font-size: 0.9rem;
+    padding: 0.7rem 1.4rem;
+    box-shadow: var(--shadow-flat);
+}
+
+/* Comic Popup dynamic labels spawned by JS */
+.combo-popup {
+    position: absolute;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--clr-gold);
+    -webkit-text-stroke: 1px var(--clr-outline);
+    text-shadow: 2.5px 2.5px 0px var(--clr-outline);
+    pointer-events: none;
+    z-index: 100;
+    animation: scale-up-float 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* ==========================================================================
+   ANIMATIONS & KEYFRAMES
+   ========================================================================== */
+@keyframes rotate-bubbly {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes blink-soft {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+@keyframes pop-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-15deg);
+    }
+    70% {
+        transform: scale(1.15) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes scale-pulsar-pop {
+    0% {
+        transform: scale(0.2);
+        opacity: 0.2;
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes scale-up-float {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(0);
+    }
+    30% {
+        opacity: 1;
+        transform: scale(1.2) translateY(-20px);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.9) translateY(-60px);
+    }
+}
+
+@keyframes cell-bubble-bounce {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.06);
+    }
+}
+
+@keyframes badge-pulse {
+    0% {
+        border-color: var(--clr-gold);
+        box-shadow: 3px 3px 0px var(--clr-outline);
+    }
+    100% {
+        border-color: var(--clr-p2);
+        box-shadow: 4px 4px 0px var(--clr-outline);
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes replay-border-pulse {
+    0% {
+        border-color: var(--clr-p2);
+        box-shadow: var(--shadow-flat-active);
+    }
+    100% {
+        border-color: var(--clr-gold);
+        box-shadow: var(--shadow-flat);
+    }
+}
+
+@keyframes bounce-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(15px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (RESPONSIVENESS)
+   ========================================================================== */
+@media (max-width: 600px) {
+    .global-navbar {
+        margin-top: 0.8rem;
+        padding: 0.6rem 0.8rem;
+    }
+    
+    .logo-title {
+        font-size: 1.1rem;
+    }
+    
+    .logo-emoji {
+        font-size: 1.8rem;
+    }
+    
+    .bento-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+    
+    .bento-card {
+        padding: 1rem;
+    }
+    
+    .active-game-title {
+        font-size: 1rem;
+    }
+    
+    .scoreboard {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .score-divider {
+        flex-direction: row;
+        gap: 15px;
+    }
+    
+    .grid-cell .cell-mark {
+        font-size: 2.2rem;
+    }
+    
+    .grid-4x4 .grid-cell .cell-mark {
+        font-size: 1.5rem;
+    }
+    
+    .ms-cell {
+        font-size: 0.85rem;
+    }
+    
+    .achievements-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .hologram-content {
+        padding: 1.5rem 1rem;
+    }
+}
